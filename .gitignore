@@ -1,0 +1,10 @@
+cizgi/*/frames/
+cizgi/*/stills/
+cizgi/*/engine/
+cizgi/*/vendor/
+cizgi/*/fonts/
+cizgi/*/tools/
+cizgi/*/work/al/
+cizgi/*/work/*.wav
+cizgi/*/work/*.log
+cizgi/*/out/mix.wav
