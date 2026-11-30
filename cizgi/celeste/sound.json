@@ -1,0 +1,13 @@
+{"voice": "work/voice.mp3",
+ "music": {"style": "mystery", "bpm": 84, "start": 0, "stop": 33.0, "sting": true, "level_db": -15},
+ "sfx": [
+  {"t": 0.1, "kind": "whoosh", "gain_db": -6}, {"t": 2.3, "kind": "pop"},
+  {"t": 4.7, "kind": "riser", "gain_db": -8}, {"t": 6.3, "kind": "footsteps", "gain_db": -6},
+  {"t": 7.6, "kind": "swish"}, {"t": 9.9, "kind": "ding", "gain_db": -4},
+  {"t": 15.4, "kind": "splash", "gain_db": -8}, {"t": 16.0, "kind": "whoosh"},
+  {"t": 16.7, "kind": "pop"}, {"t": 18.8, "kind": "whoosh"}, {"t": 19.2, "kind": "pop"},
+  {"t": 21.7, "kind": "ding", "gain_db": -4}, {"t": 23.0, "kind": "whoosh"},
+  {"t": 24.9, "kind": "stamp"}, {"t": 26.0, "kind": "swish"},
+  {"t": 28.4, "kind": "whoosh", "gain_db": -4}, {"t": 30.2, "kind": "ding"},
+  {"t": 31.5, "kind": "riser", "gain_db": -8}
+ ]}
