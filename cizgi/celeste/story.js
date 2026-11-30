@@ -4,7 +4,7 @@ export const meta = { fps: 30 };
 const SHOTS = [[0, "hook"], [48, "spot"], [139, "wheel"], [187, "aboard"], [226, "empty"], [295, "ten"], [478, "food"], [564, "barrels"], [689, "missing"], [780, "theory"], [850, "leave"], [895, "nosink"], [943, "never"]];
 const shotAt = (f) => { let i = 0; while (i < SHOTS.length - 1 && f >= SHOTS[i + 1][0]) i++; return { i, name: SHOTS[i][1], f0: SHOTS[i][0], t: f - SHOTS[i][0] }; };
 
-const HX = 80, DG = [-24, 0, 22]; // hold set, Dei Gratia deck
+const HX = 420, DG = [-24, 0, 22]; // hold set, Dei Gratia deck
 const DECK = 1.2;
 let R = {};
 const CREW = ["c0", "c1", "c2", "c3", "c4", "c5", "c6"];
@@ -108,9 +108,9 @@ export function frame(f, E) {
       break;
     }
     case "spot": {
-      A.push({ id: "s1", pos: [DG[0] + 0.4, 1.5, DG[2] - 0.6], st: st(1, { face: "shock", arms: "point", look: 0.7 }) });
-      A.push({ id: "s2", pos: [DG[0] - 1.0, 1.5, DG[2] - 0.2], st: st(2, { face: "think", arms: "chin", look: 0.7 }) });
-      if (f >= 70) FX.push({ kind: "exclaim", pos: [DG[0] + 0.6, 3.6, DG[2] - 0.6], size: 0.6 * X.back(X.span(f, 70, 80)) });
+      A.push({ id: "s1", pos: [DG[0] + 1.0, 1.5, DG[2] - 0.05], st: st(1, { face: "shock", arms: "point", look: 0.7 }) });
+      A.push({ id: "s2", pos: [DG[0] - 1.6, 1.5, DG[2] + 1.2], st: st(2, { face: "think", arms: "chin", look: 0.7 }) });
+      if (f >= 70) FX.push({ kind: "exclaim", pos: [DG[0] + 1.2, 3.6, DG[2] - 0.05], size: 0.6 * X.back(X.span(f, 70, 80)) });
       cam = E.camAt(f, [{ f: 48, pos: [DG[0] - 2.8, 3.0, DG[2] + 5.0], look: [SX - 2, 3, 0], fov: 48 }, { f: 138, pos: [DG[0] - 2.4, 3.1, DG[2] + 4.2], look: [SX - 1, 3, 0], fov: 44 }]);
       dof = { focus: [DG[0], 2.5, DG[2]], amount: 3 }; focusPt = [DG[0], 1.5, DG[2]];
       break;
@@ -160,8 +160,8 @@ export function frame(f, E) {
     }
     case "food": {
       light = "interior";
-      A.push({ id: "s1", pos: [HX - 1.0, 0, -0.8], st: st(1, { face: "wow", arms: "point", look: -0.7 }) });
-      if (f >= 500) FX.push({ kind: "burst", pos: [HX - 2.6, 2.4, -1.8], size: 0.9, t: X.span(f, 500, 516), opt: { text: "6 MONTHS" } });
+      A.push({ id: "s1", pos: [HX - 1.5, 0, -0.3], st: st(1, { face: "wow", arms: "point", look: -0.7 }) });
+      if (f >= 500) FX.push({ kind: "burst", pos: [HX - 2.6, 2.4, -1.8], size: 0.9, t: X.span(f, 500, 516), opt: { text: "FOOD" } });
       if (f >= 535) FX.push({ kind: "check", pos: [HX - 1.6, 1.6, -1.6], size: 0.5 * X.back(X.span(f, 535, 545)) });
       cam = E.camAt(f, [{ f: 478, pos: [HX - 0.8, 1.8, 3.2], look: [HX - 2.2, 1.0, -2], fov: 50 }, { f: 563, pos: [HX - 1.0, 1.7, 2.6], look: [HX - 2.2, 1.0, -2], fov: 48 }]);
       overlay = null; dof = { focus: [HX - 1.8, 1, -1.5], amount: 4 };
@@ -169,7 +169,7 @@ export function frame(f, E) {
     }
     case "barrels": {
       light = "interior";
-      A.push({ id: "s2", pos: [HX + 0.6, 0, -0.8], st: st(2, { face: f < 646 ? "shock" : "happy", arms: f < 646 ? "up" : "present", look: 0.6 }) });
+      A.push({ id: "s2", pos: [HX + 1.5, 0, -0.2], st: st(2, { face: f < 646 ? "shock" : "happy", arms: f < 646 ? "up" : "present", look: 0.6 }) });
       if (f >= 575) FX.push({ kind: "burst", pos: [HX + 2.2, 2.6, -2.0], size: 1.0, t: X.span(f, 575, 591), opt: { text: "1,701" } });
       if (f >= 650) FX.push({ kind: "check", pos: [HX + 1.6, 2.2, -1.8], size: 0.55 * X.back(X.span(f, 650, 660)) });
       cam = E.camAt(f, [{ f: 564, pos: [HX + 0.8, 2.0, 3.6], look: [HX + 2.0, 1.0, -2.2], fov: 50 }, { f: 688, pos: [HX + 1.2, 1.8, 2.8], look: [HX + 2.0, 1.0, -2.2], fov: 48 }]);
@@ -177,8 +177,8 @@ export function frame(f, E) {
       break;
     }
     case "missing": {
-      onDeck("s1", -1.4, 0.2, { face: f < 744 ? "think" : "shock", arms: f < 744 ? "chin" : "point", look: 0.6 }, 1);
-      onDeck("s2", 2.2, 0.0, { face: f < 744 ? "nervous" : "scared", arms: f < 744 ? "hang" : "up", look: -0.6 }, 2);
+      onDeck("s1", -0.5, -0.4, { face: f < 744 ? "think" : "shock", arms: f < 744 ? "chin" : "point", look: 0.6 }, 1);
+      onDeck("s2", 1.9, -0.4, { face: f < 744 ? "nervous" : "scared", arms: f < 744 ? "hang" : "up", look: -0.6 }, 2);
       if (f >= 748) FX.push({ kind: "cross", pos: [SX + 0.25, D + 1.2, 0.7], size: 0.8 * X.back(X.span(f, 748, 758)) });
       cam = E.camAt(f, [{ f: 689, pos: [SX + 0.4, D + 3.4, 9.0], look: [SX + 0.4, D + 0.9, 0.4], fov: 48 }, { f: 779, pos: [SX + 0.4, D + 3.0, 7.6], look: [SX + 0.4, D + 0.9, 0.4], fov: 46 }]);
       overlay = both(mist(0.5), f >= 744 ? nameCard("The lifeboat", "gone") : null); dof = { focus: [SX + 0.3, D + 0.5, 0.6], amount: 4 };
