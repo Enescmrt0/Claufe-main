@@ -33,13 +33,36 @@ export function build(E) {
   E.label(T.sign("MARY CELESTE", { bg: "#3a2a22", fg: "#f4e2b0", size: 120, border: null }), 3.2, 0.55, [-3.6, 1.95, 1.62], { parent: body });
   const mastM = E.mat("#6b4428");
   for (const [x, h] of [[-1.2, 10], [3.0, 11]]) E.cyl(0.14, 0.11, h, mastM, [x, 2.2, 0], { parent: body });
-  const bs = E.cyl(0.08, 0.06, 4, mastM, [6.6, 2.6, 0], { parent: body }); bs.rotation.z = -1.2;
-  const sailM = E.mat("#f1e9d6", { side: THREE.DoubleSide });
+  const bs = E.cyl(0.08, 0.06, 3.4, mastM, [8.0, 1.2, 0], { parent: body }); bs.rotation.z = -1.25;
+  // canvas texture with vertical seams
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 256; const cg = cv.getContext("2d");
+  cg.fillStyle = "#eee2c2"; cg.fillRect(0, 0, 256, 256); cg.strokeStyle = "rgba(150,120,80,.45)"; cg.lineWidth = 3;
+  for (let x = 32; x < 256; x += 42) { cg.beginPath(); cg.moveTo(x, 0); cg.lineTo(x, 256); cg.stroke(); }
+  cg.fillStyle = "rgba(140,110,70,.12)"; for (let i = 0; i < 6; i++) cg.fillRect(Math.random() * 230, Math.random() * 230, 30, 20);
+  const ctex = new THREE.CanvasTexture(cv); ctex.colorSpace = THREE.SRGBColorSpace;
+  const sailM = E.mat("#ffffff", { map: ctex, side: THREE.DoubleSide });
+  const yardM = E.mat("#5a3a22");
   R.sails = [];
-  for (const [y, w, h] of [[5.0, 3.0, 1.7], [7.0, 2.6, 1.5], [8.9, 2.1, 1.3]]) { const s = E.plane(w, h, sailM, [3.0, y, 0], { parent: body }); s.rotation.y = Math.PI / 2; R.sails.push(s); }
-  const tsail = E.plane(1.8, 1.3, sailM, [3.25, 10.5, 0.2], { parent: body }); tsail.rotation.set(0.5, Math.PI / 2, 0.7); R.sails.push(tsail); // torn, hanging
-  const main = E.plane(3.8, 6, sailM, [-3.1, 6.0, 0.05], { parent: body }); main.rotation.y = 0.2; R.sails.push(main);
-  const jib = E.plane(2.4, 3.4, sailM, [5.4, 4.6, 0], { parent: body }); jib.rotation.set(0, 0.1, -0.35); R.sails.push(jib);
+  const bellied = (geo, belly) => { geo.computeBoundingBox(); const bb = geo.boundingBox, pa = geo.attributes.position; for (let i = 0; i < pa.count; i++) { const u = (pa.getX(i) - bb.min.x) / (bb.max.x - bb.min.x), v = (pa.getY(i) - bb.min.y) / (bb.max.y - bb.min.y); pa.setZ(i, belly * Math.sin(Math.PI * u) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, v * 1.1)))); } geo.computeVertexNormals(); return geo; };
+  // square sails on the foremast, hung from yards
+  for (const [yTop, w, h] of [[6.2, 3.4, 2.0], [8.0, 2.9, 1.7], [9.5, 2.3, 1.4]]) {
+    const yd = E.cyl(0.06, 0.06, w + 0.6, yardM, [0, 0, 0], { parent: body }); yd.rotation.x = Math.PI / 2; yd.position.set(3.0, yTop, 0);
+    const m = new THREE.Mesh(bellied(new THREE.PlaneGeometry(w, h, 10, 6), 0.35), sailM); m.position.set(3.08, yTop - h / 2 - 0.05, 0); m.rotation.y = Math.PI / 2; E.add(m, body); R.sails.push(m);
+  }
+  // gaff mainsail: mast -> aft, with boom and gaff
+  const ms = new THREE.Shape(); ms.moveTo(-1.35, 3.3); ms.lineTo(-1.35, 9.4); ms.lineTo(-4.8, 8.2); ms.lineTo(-5.2, 3.3); ms.lineTo(-1.35, 3.3);
+  const mg = new THREE.ShapeGeometry(ms, 12); const mu = mg.attributes.uv; for (let i = 0; i < mu.count; i++) mu.setXY(i, (mg.attributes.position.getX(i) + 5.2) / 4, (mg.attributes.position.getY(i) - 3.3) / 6);
+  const main = new THREE.Mesh(bellied(mg, 0.3), sailM); main.position.z = 0.12; E.add(main, body); R.sails.push(main);
+  const boom = E.cyl(0.07, 0.07, 4.2, yardM, [0, 0, 0], { parent: body }); boom.rotation.z = Math.PI / 2; boom.position.set(-3.3, 3.25, 0.12);
+  const gaff = E.cyl(0.06, 0.06, 3.8, yardM, [0, 0, 0], { parent: body }); gaff.rotation.z = Math.PI / 2 + 0.33; gaff.position.set(-3.1, 8.8, 0.12);
+  // jib: bowsprit tip -> foremast head -> bow
+  const js = new THREE.Shape(); js.moveTo(9.4, 3.4); js.lineTo(3.25, 10.6); js.lineTo(5.6, 2.6); js.lineTo(9.4, 3.4);
+  const jg = new THREE.ShapeGeometry(js); const ju = jg.attributes.uv; for (let i = 0; i < ju.count; i++) ju.setXY(i, (jg.attributes.position.getX(i) - 3) / 6, (jg.attributes.position.getY(i) - 2.6) / 8);
+  const jib = new THREE.Mesh(jg, sailM); E.add(jib, body); R.sails.push(jib);
+  // rigging lines
+  const rope = (a, b) => { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = d.length(); const r = E.cyl(0.012, 0.012, l, E.mat("#3a2a1a"), [0, 0, 0], { parent: body }); r.position.set(...a); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
+  for (const z of [-1.5, 1.5]) { rope([3.0, 2.2, z], [3.0, 12.6, 0]); rope([-1.2, 2.2, z], [-1.2, 11.6, 0]); }
+  rope([9.5, 3.4, 0], [3.0, 12.4, 0]); rope([-6.2, 2.3, 0], [-1.2, 11.8, 0]);
   // wheel (stern)
   const wg = E.group(body, [-5.7, 3.1, 0]); wg.rotation.y = Math.PI / 2;
   E.box(0.15, 0.9, 0.15, mastM, [0, -0.9, -0.1], { parent: wg });
@@ -96,7 +119,7 @@ export function frame(f, E) {
   R.ship.position.y = bob; R.ship.rotation.x = roll; R.ship.position.x = f * 0.004;
   const SX = R.ship.position.x, D = DECK + bob;
   R.wheel.rotation.z = 0.5 * Math.sin(f / 30) + f * 0.004;
-  R.sails.forEach((s, i) => (s.scale.x = 1 + 0.04 * Math.sin(f / 12 + i)));
+  R.sails.forEach((s, i) => (s.scale.z = 1 + 0.12 * Math.sin(f / 14 + i)));
   const wt = R.water.userData.water; if (wt) { wt.offset.x = f * 0.0008; wt.offset.y = f * 0.0005; }
   R.lb.visible = false;
   const onDeck = (id, x, z, o, seed) => A.push({ id, pos: [SX + x, D + roll * z * -1, z], st: st(seed, o) });
