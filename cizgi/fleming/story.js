@@ -77,6 +77,7 @@ const nameCard = (title, sub) => (g, w, h) => {
 const dishView = (f) => (g, w, h) => {
   const k = w / 1080, cx = w / 2, cy = h * 0.42, R0 = w * 0.44;
   g.save(); g.fillStyle = "#1c2433"; g.fillRect(0, 0, w, h);
+  const zs = 1 + (f - 365) * 0.0012; g.translate(cx, cy); g.rotate((f - 365) * 0.004); g.scale(zs, zs); g.translate(-cx, -cy);
   g.fillStyle = "#e8c860"; g.beginPath(); g.arc(cx, cy, R0, 0, Math.PI * 2); g.fill();
   g.lineWidth = 14 * k; g.strokeStyle = "#cfe6ee"; g.stroke(); g.lineWidth = 6 * k; g.strokeStyle = "#221c22"; g.beginPath(); g.arc(cx, cy, R0 + 8 * k, 0, Math.PI * 2); g.stroke();
   const grow = Math.min(1, Math.max(0, (f - 365) / 60)), kill = Math.min(1, Math.max(0, (f - 440) / 50));
