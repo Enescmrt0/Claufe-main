@@ -1,0 +1,16 @@
+{"voice": "work/voice.mp3",
+ "music": {"style": "mischief", "bpm": 108, "start": 0, "stop": 37.2, "sting": true, "level_db": -15},
+ "sfx": [
+  {"t": 0.1, "kind": "bell", "gain_db": -6}, {"t": 3.6, "kind": "magic", "gain_db": -6},
+  {"t": 5.4, "kind": "pop"}, {"t": 6.5, "kind": "swish"},
+  {"t": 7.5, "kind": "magic", "gain_db": -4}, {"t": 10.1, "kind": "whoosh"},
+  {"t": 10.4, "kind": "riser", "gain_db": -8}, {"t": 11.0, "kind": "ding"},
+  {"t": 12.1, "kind": "whoosh"}, {"t": 15.0, "kind": "thud"}, {"t": 15.1, "kind": "cash", "gain_db": -4},
+  {"t": 16.6, "kind": "swish"}, {"t": 17.2, "kind": "paper"}, {"t": 18.5, "kind": "coin"},
+  {"t": 19.8, "kind": "whoosh"}, {"t": 20.6, "kind": "bell", "gain_db": -4},
+  {"t": 25.5, "kind": "tick", "gain_db": -4}, {"t": 26.2, "kind": "tick", "gain_db": -4},
+  {"t": 27.4, "kind": "whoosh"}, {"t": 28.05, "kind": "crash", "gain_db": -3},
+  {"t": 29.1, "kind": "swish"}, {"t": 30.3, "kind": "stamp"},
+  {"t": 31.4, "kind": "whoosh"}, {"t": 32.0, "kind": "magic", "gain_db": -4},
+  {"t": 36.07, "kind": "pop"}, {"t": 36.1, "kind": "glass", "gain_db": -6}
+ ]}
